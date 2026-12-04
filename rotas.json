@@ -1,14 +1,17 @@
 {
   "periodo_trimestral": "2027_1",
-  "pasta_semestral": "AGENDAS_2026_3",
-  "periodo_semestral": "2026_2",
+  "periodo_semestral": "2027_1",
+  "pastas_semestrais": {
+    "2026_1": "AGENDAS_2026_1",
+    "2026_2": "AGENDAS_2026_2",
+    "2027_1": "AGENDAS_2027_1"
+  },
   "agendas": {
     "COMUM": "AGENDAS_{TRIMESTRE}/COMUM_{TRIMESTRE}.html",
     "TCC": "AGENDAS_{TRIMESTRE}/TCC_{TRIMESTRE}.html",
     "PI_SD": "AGENDAS_{TRIMESTRE}/PI_SD_{TRIMESTRE}.html",
     "PI": "AGENDAS_{TRIMESTRE}/PI_{TRIMESTRE}.html",
     "COMUM_SD": "AGENDAS_{TRIMESTRE}/COMUM_SD_{TRIMESTRE}.html",
-
     "WEB": "{PASTA_SEMESTRAL}/WEB_{SEMESTRE}.html",
     "WEB_ENSALADOS": "{PASTA_SEMESTRAL}/WEB_ENSALADOS_{SEMESTRE}.html",
     "WEB_ESPECIAL_PRESENCIAL": "{PASTA_SEMESTRAL}/WEB_ESPECIAL_PRESENCIAL_{SEMESTRE}.html",
