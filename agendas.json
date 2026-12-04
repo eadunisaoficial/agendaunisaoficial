@@ -1,6 +1,6 @@
 {
   "versao": 3,
-  "atualizadoEm": "2026-12-04T17:47:39.173Z",
+  "atualizadoEm": "2026-12-04T17:52:37.723Z",
   "periodoAtual": "2026-4",
   "periodos": [
     "2027-1",
@@ -1358,8 +1358,8 @@
               "id": "btnAVC",
               "param": "avc",
               "texto": "CLIQUE AQUI PARA REALIZAR A PROVA",
-              "inicio": "05/05",
-              "fim": "12/05",
+              "inicio": "03/12",
+              "fim": "06/12",
               "oculto": false
             }
           },
