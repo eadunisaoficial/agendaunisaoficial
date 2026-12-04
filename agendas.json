@@ -1,6 +1,6 @@
 {
   "versao": 3,
-  "atualizadoEm": "2026-12-04T17:52:37.723Z",
+  "atualizadoEm": "2026-12-04T18:13:45.511Z",
   "periodoAtual": "2026-4",
   "periodos": [
     "2027-1",
@@ -38,7 +38,7 @@
         "subtitulo": "EAD - 2027/1",
         "itens": [
           {
-            "data": "08/10",
+            "data": "03/12 05/12",
             "texto": "Início das aulas teste2",
             "destaque": false,
             "negrito": false,
@@ -1360,7 +1360,7 @@
               "texto": "CLIQUE AQUI PARA REALIZAR A PROVA",
               "inicio": "03/12",
               "fim": "06/12",
-              "oculto": false
+              "oculto": true
             }
           },
           {
