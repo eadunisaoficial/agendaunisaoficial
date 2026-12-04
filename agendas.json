@@ -1,6 +1,6 @@
 {
   "versao": 3,
-  "atualizadoEm": "2026-12-04T13:46:23.718Z",
+  "atualizadoEm": "2026-12-04T13:51:35.213Z",
   "periodoAtual": "2026-4",
   "periodos": [
     "2027-1",
@@ -506,7 +506,7 @@
       "conteudo": {
         "ativo": true,
         "titulo": "Agenda Geral da Disciplina",
-        "subtitulo": "EAD - 2027/1",
+        "subtitulo": "EAD SD - 2027/1",
         "itens": [
           {
             "data": "08/10",
