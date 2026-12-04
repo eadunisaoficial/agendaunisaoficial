@@ -1,6 +1,6 @@
 {
   "versao": 3,
-  "atualizadoEm": "2026-12-04T17:27:20.851Z",
+  "atualizadoEm": "2026-12-04T17:30:57.979Z",
   "periodoAtual": "2026-4",
   "periodos": [
     "2027-1",
@@ -42,7 +42,15 @@
             "texto": "Início das aulas teste2",
             "destaque": false,
             "negrito": false,
-            "oculto": false
+            "oculto": false,
+            "botao": {
+              "id": "btnPI",
+              "param": "avc",
+              "texto": "CLIQUE AQUI PARA ACESSAR",
+              "inicio": "04/12",
+              "fim": "05/12",
+              "oculto": false
+            }
           },
           {
             "data": "13/10 a 19/10",
