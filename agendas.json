@@ -1,6 +1,6 @@
 {
   "versao": 3,
-  "atualizadoEm": "2026-12-04T17:26:42.523Z",
+  "atualizadoEm": "2026-12-04T17:27:20.851Z",
   "periodoAtual": "2026-4",
   "periodos": [
     "2027-1",
@@ -39,7 +39,7 @@
         "itens": [
           {
             "data": "08/10",
-            "texto": "Início das aulas",
+            "texto": "Início das aulas teste2",
             "destaque": false,
             "negrito": false,
             "oculto": false
