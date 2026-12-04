@@ -1,0 +1,263 @@
+UNISA - MODELO DE IMPORTAÇÃO DA AGENDA ACADÊMICA
+Versão proposta 1.0 - 04/11/2026
+
+1. FINALIDADE E ARQUIVOS
+
+Este modelo define o formato proposto para o novo importador da Agenda Acadêmica.
+O importador ainda não foi implementado. Este não é um arquivo para o importador
+nativo do calendário do Moodle. Nenhum dado foi importado na plataforma.
+
+UNISA_agenda_exemplo.csv: 15 registros ilustrativos preenchidos.
+UNISA_agenda_modelo_vazio.csv: os mesmos 20 cabeçalhos, sem registros.
+
+As datas do exemplo seguem a referência ilustrativa de 12/11/2026 usada nas telas
+da proposta. Professores, links, eventos e horários são exemplos, não uma agenda
+oficial da UNISA. Todos os links example.org precisam ser substituídos.
+
+O curso_id 22 e o shortname 716772026.02.04G23-3408-100 identificam somente o curso
+de referência do Moodle LOCAL. Não usar esses números como identificadores de
+produção. A UNISA receberá uma relação de cursos do ambiente correto.
+
+Cada linha representa um evento ou uma opção de horário. Não representa aluno,
+reserva confirmada, questão ou atividade didática a ser criada automaticamente.
+Um único arquivo pode conter registros de todas as disciplinas.
+
+2. COMO IDENTIFICAR O CURSO
+
+É obrigatório preencher curso_id OU curso_shortname em cada linha.
+
+Opção A - somente ID:
+curso_id: 22
+curso_shortname: deixar vazio
+
+Opção B - somente shortname (nome breve):
+curso_id: deixar vazio
+curso_shortname: 716772026.02.04G23-3408-100
+
+Opção C - ambos:
+Preencher os dois campos com os dados do MESMO curso. O importador deverá bloquear
+a linha se um campo não existir ou se os campos apontarem para cursos diferentes.
+Não haverá prioridade silenciosa nem escolha por aproximação do nome.
+
+Shortname não é o nome completo nem o campo "Número de identificação" (idnumber).
+Copiar exatamente o nome breve da relação de cursos fornecida, preservando letras,
+pontuação e zeros iniciais. Não usar o shortname como número em fórmulas do Excel.
+Mesmo um shortname composto apenas de números deve ficar em curso_shortname.
+
+Os dois métodos podem coexistir no mesmo arquivo. Depois de localizar o curso,
+a atualização utiliza o ID interno resolvido e evento_id. Trocar de ID para
+shortname, mantendo o mesmo curso e evento_id, não deve criar uma duplicata.
+Um ID é válido apenas no ambiente Moodle ao qual pertence. O shortname também
+precisa existir no ambiente de destino e deve permanecer padronizado.
+
+A relação de cursos a enviar ao cliente deve conter pelo menos:
+curso_id, curso_shortname, nome completo e identificação da turma/período.
+Não preencher curso_id com código de turma, matrícula, ID de categoria ou ID
+de uma atividade. Cursos inexistentes não serão criados pela agenda.
+
+3. FORMATO DO ARQUIVO
+
+Extensão: .csv
+Codificação: UTF-8, com BOM para facilitar a abertura no Excel.
+Separador de colunas: ponto e vírgula (;).
+Primeira linha: cabeçalhos do modelo, sem renomear ou traduzir.
+Uma linha por registro. Campos não utilizados devem ficar realmente vazios.
+Não preencher campos vazios com traço, zero, "N/A" ou a palavra "vazio".
+Não incluir linhas de título, totais, comentários ou instruções dentro do CSV.
+
+Datas e horários: AAAA-MM-DD HH:MM, com relógio de 24 horas.
+Exemplo: 2026-11-12 19:00. Incluir sempre ano, mês, dia, hora e minuto.
+Não usar datas sem ano nem misturar DD/MM/AAAA com o formato do modelo.
+Fuso do exemplo: America/Sao_Paulo. O fuso se aplica às datas daquela linha.
+data_fim deve ser posterior a data_inicio. Para prazos de um dia, usar início
+00:00 e término 23:59, quando essa for efetivamente a regra institucional.
+
+Se um texto contiver ponto e vírgula ou aspas, o CSV deve usar as regras de escape
+do formato. O exemplo já contém esse caso em observacoes. O Excel faz esse escape
+ao exportar; não separar manualmente o conteúdo de uma célula em várias colunas.
+
+4. DICIONÁRIO DAS 20 COLUNAS
+
+01 evento_id
+Obrigatório. Código estável criado pela gestão para o evento/horário.
+Exemplos: AULA_001 ou AVG_2026_4_H01. Não é um ID de atividade do Moodle.
+Deve ser único dentro de um curso, mesmo que haja grupos diferentes.
+Pode repetir em outro curso. Não trocar esse código ao atualizar data ou link.
+
+02 curso_id
+ID numérico do curso no Moodle de destino. Obrigatório se curso_shortname vazio.
+Exemplo local: 22. Não utilizar um ID de outro ambiente.
+
+03 curso_shortname
+Nome breve exato do curso. Obrigatório se curso_id vazio.
+Exemplo local: 716772026.02.04G23-3408-100.
+
+04 grupo_id
+Opcional. ID de um grupo Moodle EXISTENTE dentro do curso, quando o evento deve
+ser restrito àquela turma/grupo. Vazio significa público de todo o curso, sujeito
+às permissões normais. Se cada curso já representa uma turma, normalmente vazio.
+Não preencher com um nome de turma, shortname ou código externo. Não cria grupos.
+
+05 tipo_evento
+Obrigatório. Usar um dos valores, sem acentos e exatamente como abaixo:
+aula, tutoria, agendamento, solicitacao_recurso, divulgacao_notas, aviso.
+O tipo determina a apresentação e a iconografia, não o status de participação.
+
+06 titulo
+Obrigatório. Nome apresentado ao aluno. Exemplo: Sistemas de tratamento de água.
+
+07 data_inicio
+Obrigatório. Início real da aula, encontro, opção de horário ou prazo acadêmico.
+Em agendamentos, NÃO é o início do período em que o aluno pode reservar.
+
+08 data_fim
+Obrigatório. Fim real da aula/encontro/horário, ou vencimento do prazo.
+Exemplo de aula: início 2026-11-12 19:00 e fim 2026-11-12 20:00.
+
+09 fuso_horario
+Obrigatório. Identificador IANA. Exemplo: America/Sao_Paulo.
+Não informar somente "Brasília", "GMT-3" ou o nome do país.
+
+10 professor_nome
+Obrigatório para aula, tutoria e agendamento. Nome para apresentação e relatórios.
+Exemplo: Ana Martins. Não cria usuário, matrícula ou permissão de professor.
+
+11 agendamento_grupo
+Obrigatório para tipo agendamento; opcional para aula/tutoria com escolha de
+horário. Código que reúne as alternativas de uma mesma escolha.
+Exemplo: AVG_2026_4. Não é grupo de alunos e não substitui grupo_id.
+Sem esse código, uma aula/tutoria será um compromisso de data fixa, sem reserva.
+
+12 agendamento_abre_em
+Obrigatório quando agendamento_grupo estiver preenchido. Data/hora a partir da
+qual o aluno pode escolher horário. Exemplo: 2026-11-09 00:00.
+
+13 agendamento_fecha_em
+Obrigatório quando agendamento_grupo estiver preenchido. Prazo final de reserva.
+Exemplo: 2026-11-15 23:59. Deve ser posterior à abertura e anterior ao início do
+horário ofertado. No modelo v1, as alternativas do mesmo conjunto compartilham
+a mesma janela de agendamento.
+
+14 url_sala
+Opcional. Link completo da aula/encontro, não um link de gravação.
+Exemplo: https://example.org/salas/qualidade-da-agua.
+Ausência em aula futura gera aviso na prévia, não uma sala fictícia.
+O horário de liberação do botão Abrir sala será configuração da plataforma.
+
+15 url_gravacao
+Opcional. Link completo da gravação. Vazio significa não publicada/disponível.
+Para publicar, preencher também gravacao_publicar_em. Não cria ou copia vídeos.
+Uma aula passada sem link continua aguardando gravação, sem botão ativo de assistir.
+
+16 gravacao_publicar_em
+Obrigatório quando url_gravacao estiver preenchida. Data/hora de publicação,
+igual ou posterior ao fim da aula. Pode ser futura para publicação programada.
+Deixar vazio se não houver link de gravação.
+
+17 url_materiais
+Opcional. Link completo de materiais relacionados àquela aula/encontro.
+Não cria automaticamente um recurso Arquivo, Pasta ou Página no curso.
+
+18 url_acao
+Opcional. Acesso complementar de um prazo/aviso, como o formulário institucional
+de recurso. Não usar para criar uma relação automática entre reserva e acesso LTI.
+Em divulgação de notas, deixar vazio para manter o acesso padrão às notas do
+curso, respeitando a disponibilidade e as permissões do Moodle.
+
+19 observacoes
+Opcional. Texto simples complementar que poderá ser exibido ao aluno.
+Não colocar HTML, JavaScript ou orientações internas/confidenciais nesse campo.
+As observações do arquivo de exemplo explicam os casos didáticos; substituir
+ou remover esses textos antes do uso real.
+
+20 status
+Obrigatório. Valores: publicado, rascunho ou cancelado.
+publicado: disponível na agenda conforme público, datas e demais condições.
+rascunho: salvo para gestão, sem exposição ao aluno ou lembretes.
+cancelado: cancelamento explícito, sem apagar histórico de eventual reserva.
+Não usar "agendado" aqui: a reserva é individual e será feita pelo aluno.
+Não usar "encerrado" para janela vencida: esse estado decorre das datas.
+
+5. TIPOS E EFEITOS ESPERADOS
+
+aula: aula ao vivo ou sua gravação posterior. Ícone câmera azul.
+tutoria: encontro com tutoria/professor. Ícone de conversa coral.
+agendamento: opção de data/professor/horário para escolha. Calendário âmbar.
+solicitacao_recurso: prazo de recurso. Documento com lupa.
+divulgacao_notas: data prevista de notas. Gráfico/relatório de notas.
+aviso: informação geral de calendário, opcionalmente com link complementar.
+
+Avaliações Quiz não integram este CSV. O gestor continua criando/configurando
+as atividades e suas datas no Moodle; a agenda consultará os eventos nativos.
+O CSV não cria quizzes, questões, notas, reuniões externas ou atividades LTI.
+Não alterar tipo_evento de uma linha para "quiz" ou "avaliacao".
+
+6. EXEMPLO DE AGENDAMENTO SEM LIMITE DE VAGAS
+
+O arquivo contém três opções com agendamento_grupo = AVG_2026_4:
+AVG_2026_4_H01: 16/11/2026, 09h às 10h, Ana Martins.
+AVG_2026_4_H02: 17/11/2026, 14h às 15h, Bruno Alves.
+AVG_2026_4_H03: 18/11/2026, 19h às 20h, Ana Martins.
+Reserva permitida de 09/11/2026 00:00 a 15/11/2026 23:59.
+
+As três opções apontam para o MESMO curso, mesmo usando ID em uma linha e
+shortname em outra. Sugere-se uma reserva ativa por aluno nesse conjunto.
+Não há coluna de limite de vagas: as opções são ilimitadas neste escopo.
+O aluno fará a escolha na plataforma; não preencher uma linha por aluno.
+Seu horário confirmado será registrado no Moodle e refletido na agenda pessoal.
+Esse registro não libera, bloqueia nem confirma acesso na plataforma LTI externa.
+
+O arquivo também contém duas alternativas de tutoria em outro conjunto,
+TUTORIA_UNIDADE_1_2026_4. Isso preserva a iconografia de tutoria, mesmo quando há
+escolha de horário. Uma opção de plantão possui janela encerrada em 08/11,
+ilustrando o botão desativado na referência visual de 12/11/2026.
+
+7. ATUALIZAÇÕES E CANCELAMENTOS
+
+Para alterar uma data, professor ou link, reenviar a linha completa, mantendo
+o mesmo curso resolvido e evento_id. Alterar o título não altera a identidade.
+Não alterar evento_id para publicar a gravação de uma aula já cadastrada.
+Atualizar url_gravacao e gravacao_publicar_em na mesma linha, preservando os
+outros campos. O identificador da aula continua o mesmo.
+
+Uma linha reenviada representa o estado completo daquele registro. Campos
+opcionais vazios significam remover/limpar o valor anterior, não preservar
+silenciosamente o valor antigo. Não enviar apenas o ID e o novo link.
+Registros ausentes do novo arquivo permanecem como estavam. Para cancelar,
+reenviar explicitamente a linha com status = cancelado.
+
+Se já houver reservas, alterações de horário, professor, público ou cancelamentos
+deverão ser sinalizadas à gestão na conferência, preservando as escolhas e o
+histórico até uma decisão explícita. Não transferir reservas silenciosamente.
+Não duplicar o mesmo curso + evento_id dentro de uma importação.
+
+8. USO NO EXCEL
+
+1. Preferir Dados > De Texto/CSV para abrir o arquivo, usando UTF-8 e separador ;.
+2. Conferir a prévia antes de carregar. Manter identificadores e shortnames como
+   TEXTO para preservar zeros iniciais, pontuação e códigos longos.
+3. Preservar o formato textual AAAA-MM-DD HH:MM das colunas de data/hora.
+   Conferir especialmente datas após salvar, pois o Excel pode convertê-las
+   para um formato regional diferente.
+4. Preencher os cursos com a relação fornecida para o ambiente de produção.
+5. Salvar/exportar como CSV UTF-8, mantendo ponto e vírgula como delimitador.
+   A configuração regional do Excel pode alterar o separador: conferir o arquivo.
+6. No futuro importador, revisar cursos encontrados, erros, avisos e alterações
+   antes de confirmar a publicação. Um identificador não localizado deve bloquear
+   a linha, nunca fazer o registro cair em um curso padrão.
+
+É permitido enviar um arquivo único com os registros das 600 disciplinas.
+Não criar uma aba por disciplina para exportação: CSV contém somente uma tabela.
+Não incluir senhas. Arquivos reais podem conter links de acesso restrito e devem
+ser compartilhados somente com as pessoas autorizadas pela instituição.
+
+9. VERIFICAÇÃO DESTA ENTREGA
+
+Os dois CSVs foram reabertos com parser CSV padrão e comparados aos dados de
+origem, incluindo acentos, aspas e ponto e vírgula em observacoes.
+Conferidos: 20 colunas; 15 exemplos; códigos de evento sem duplicação por curso;
+três formas válidas de referência ao mesmo curso; rejeição de referência
+divergente em teste; conjuntos de agendamento e janelas coerentes; datas de
+publicação de gravações posteriores às aulas; links exclusivamente ilustrativos.
+Não foi realizado teste de importação no Moodle, pois o novo plugin ainda será
+implementado. Nenhuma configuração, conteúdo ou matrícula foi alterada.
