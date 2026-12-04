@@ -1,6 +1,6 @@
 {
   "versao": 3,
-  "atualizadoEm": "2026-12-04T19:09:37.404Z",
+  "atualizadoEm": "2026-12-04T19:27:03.683Z",
   "periodoAtual": "2026-4",
   "periodos": [
     "2027-1",
@@ -18,20 +18,6 @@
     "PÁGINAS DE AULAS AO VIVO"
   ],
   "agendas": [
-    {
-      "id": "2027-1-teste-2027-1",
-      "chave": "teste-2027-1",
-      "periodo": "2027-1",
-      "grupo": "AGENDAS EAD",
-      "ciclo": "TRIMESTRAL",
-      "nome": "TESTE",
-      "desc": "JNSDFSDA",
-      "tags": [
-        "COM_DOCENTE"
-      ],
-      "status": "PENDENTE",
-      "url": "https://eadunisaoficial.github.io/agendaunisaoficial/AGENDAS_2027_1/TESTE_2027_1.html"
-    },
     {
       "id": "2027-1-ead-comum",
       "chave": "ead-comum",
@@ -53,7 +39,7 @@
         "itens": [
           {
             "data": "13/10 a 19/10",
-            "texto": "1ª Aula ao Vivo FEFAS",
+            "texto": "1ª Aula ao Vivo WNEDÃO",
             "destaque": false,
             "negrito": false,
             "oculto": false
