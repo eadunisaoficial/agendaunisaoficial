@@ -1,6 +1,6 @@
 {
   "versao": 3,
-  "atualizadoEm": "2026-12-04T18:15:46.731Z",
+  "atualizadoEm": "2026-12-04T18:21:53.685Z",
   "periodoAtual": "2026-4",
   "periodos": [
     "2027-1",
@@ -35,23 +35,8 @@
       "conteudo": {
         "ativo": true,
         "titulo": "Agenda Geral da Disciplina",
-        "subtitulo": "EAD teste - 2026/4",
+        "subtitulo": "EAD - 2027/1",
         "itens": [
-          {
-            "data": "03/12 05/12",
-            "texto": "Início das aulas teste2",
-            "destaque": false,
-            "negrito": false,
-            "oculto": false,
-            "botao": {
-              "id": "btnPI",
-              "param": "avc",
-              "texto": "CLIQUE AQUI PARA ACESSAR",
-              "inicio": "03/12",
-              "fim": "05/12",
-              "oculto": false
-            }
-          },
           {
             "data": "13/10 a 19/10",
             "texto": "1ª Aula ao Vivo",
@@ -136,7 +121,7 @@
               "texto": "CLIQUE AQUI PARA REALIZAR A PROVA",
               "inicio": "09/06",
               "fim": "23/06",
-              "oculto": true
+              "oculto": false
             }
           },
           {
