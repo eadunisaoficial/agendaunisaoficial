@@ -36,16 +36,23 @@
       border-top: 6px solid #1C3B70;
       box-shadow: 0 8px 24px rgba(0,0,0,0.06);
       padding: 28px;
-      max-width: 1020px;
+      max-width: 1040px;
       width: 100%;
     }
-    .painel h1 { margin: 0 0 10px; color: #1C3B70; font-size: 1.4rem; }
+    .painel h1 { margin: 0 0 12px; color: #1C3B70; font-size: 1.4rem; }
+    .barra-topo {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
     .resumo {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 20px;
-      font-size: 0.9rem;
+      gap: 8px;
+      font-size: 0.88rem;
     }
     .resumo span {
       background: #f4f6f9;
@@ -54,6 +61,18 @@
       border-radius: 8px;
       color: #1C3B70;
     }
+    .filtro-periodo {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .filtro-periodo input {
+      padding: 6px 10px;
+      border: 1px solid #cfd7e3;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      width: 130px;
+    }
     table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
     th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid #e6e9ef; }
     th { background: #f4f6f9; color: #1C3B70; }
@@ -61,7 +80,7 @@
       background: #f1f3f6;
       padding: 3px 6px;
       border-radius: 4px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       word-break: break-all;
     }
     .btn {
@@ -103,10 +122,30 @@
       const params = new URLSearchParams(window.location.search);
       const modoListar = params.get('listar') === '1';
       const agendaParam = (params.get('agenda') || '').trim().toUpperCase();
+      const periodoParam = (params.get('periodo') || '').trim();
+      const cursoParam = (params.get('curso') || '').trim();
 
       function mostrarMensagem(titulo, texto) {
         app.className = 'card-status';
-        app.innerHTML = `<h1>${titulo}</h1><p>${texto}</p>`;
+        app.innerHTML = '';
+        const h1 = document.createElement('h1');
+        h1.textContent = titulo;
+        const p = document.createElement('p');
+        p.textContent = texto;
+        app.appendChild(h1);
+        app.appendChild(p);
+      }
+
+      // Reconhece: 2026_4, 2026/4, 2026-4, 2026.4, 20264, 2027/01 -> retorna "2026_4" ou "2027_1"
+      function extrairPeriodo(texto) {
+        if (!texto) return null;
+        const comSeparador = texto.match(/(20\d{2})[_\/\-\.]0?([1-4])(?![0-9])/);
+        if (comSeparador) return `${comSeparador[1]}_${comSeparador[2]}`;
+
+        const colado = texto.match(/(?:^|[^0-9])(20\d{2})0?([1-4])(?:$|[^0-9])/);
+        if (colado) return `${colado[1]}_${colado[2]}`;
+
+        return null;
       }
 
       try {
@@ -114,9 +153,15 @@
         if (!resp.ok) throw new Error('Falha ao carregar rotas.json');
 
         const dados = await resp.json();
-        const trimestre = String(dados.periodo_trimestral || '').trim();
-        const pastaSemestral = String(dados.pasta_semestral || '').trim();
-        const semestre = String(dados.periodo_semestral || '').trim();
+        const periodoDetectado = extrairPeriodo(periodoParam) || extrairPeriodo(cursoParam);
+
+        // Se a sala informou o período (?periodo= ou ?curso=), trava nele.
+        // Caso contrário, usa os períodos vigentes definidos no rotas.json.
+        const trimestre = periodoDetectado || String(dados.periodo_trimestral || '').trim();
+        const semestre = periodoDetectado || String(dados.periodo_semestral || '').trim();
+
+        const mapaPastasSemestrais = dados.pastas_semestrais || {};
+        const pastaSemestral = mapaPastasSemestrais[semestre] || `AGENDAS_${semestre}`;
 
         const mapaNormalizado = {};
         for (const [chave, caminho] of Object.entries(dados.agendas || {})) {
@@ -128,16 +173,22 @@
           mapaNormalizado[chave.trim().toUpperCase()] = caminhoResolvido;
         }
 
-        // PAINEL DE CONFERÊNCIA DA EQUIPE: .../agendaunisaoficial/?listar=1
+        // PAINEL DE CONFERÊNCIA: ?listar=1 ou ?listar=1&periodo=2026_4
         if (modoListar) {
           const urlBase = window.location.origin + window.location.pathname;
           app.className = 'painel';
           app.innerHTML = `
             <h1>Painel de Conferência de Agendas</h1>
-            <div class="resumo">
-              <span>Trimestral: <strong>${trimestre}</strong></span>
-              <span>Pasta Semestral: <strong>${pastaSemestral}</strong></span>
-              <span>Período Semestral: <strong>${semestre}</strong></span>
+            <div class="barra-topo">
+              <div class="resumo">
+                <span>Trimestral testado: <strong>${trimestre}</strong></span>
+                <span>Semestral testado: <strong>${semestre}</strong></span>
+                <span>Pasta Semestral: <strong>${pastaSemestral}</strong></span>
+              </div>
+              <form class="filtro-periodo" id="form-periodo">
+                <input type="text" id="input-periodo" placeholder="Ex: 2026_4" value="${periodoDetectado || ''}">
+                <button type="submit" class="btn">Simular período</button>
+              </form>
             </div>
             <table>
               <thead>
@@ -151,6 +202,14 @@
               <tbody id="tabela-rotas"></tbody>
             </table>
           `;
+
+          document.getElementById('form-periodo').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = document.getElementById('input-periodo').value.trim();
+            window.location.href = val
+              ? `${urlBase}?listar=1&periodo=${encodeURIComponent(val)}`
+              : `${urlBase}?listar=1`;
+          });
 
           const tbody = document.getElementById('tabela-rotas');
 
@@ -216,8 +275,10 @@
           return;
         }
 
-        // Preserva parâmetros extras (avc, avg, avi, pi, etc.) intactos
+        // Remove parâmetros internos e preserva avc, avg, avi, pi, etc.
         params.delete('agenda');
+        params.delete('periodo');
+        params.delete('curso');
         const extras = params.toString();
         const destinoUrl = encodeURI(arquivoDestino);
         const urlFinal = extras ? `./${destinoUrl}?${extras}` : `./${destinoUrl}`;
