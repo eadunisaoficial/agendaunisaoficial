@@ -1,6 +1,6 @@
 {
   "versao": 3,
-  "atualizadoEm": "2026-12-04T16:43:27.391Z",
+  "atualizadoEm": "2026-12-04T17:04:58.268Z",
   "periodoAtual": "2026-4",
   "periodos": [
     "2027-1",
@@ -38,7 +38,7 @@
         "subtitulo": "EAD - 2027/1",
         "itens": [
           {
-            "data": "08/10 testando",
+            "data": "08/10",
             "texto": "Início das aulas",
             "destaque": false,
             "negrito": false,
@@ -1306,7 +1306,140 @@
         "COM_DOCENTE"
       ],
       "status": "PENDENTE",
-      "url": "https://eadunisaoficial.github.io/agendaunisaoficial/AGENDAS_2027_1/WEB_2027_1.html"
+      "url": "https://eadunisaoficial.github.io/agendaunisaoficial/AGENDAS_2027_1/WEB_2027_1.html",
+      "conteudo": {
+        "ativo": true,
+        "titulo": "Agenda Geral da Disciplina",
+        "subtitulo": "WEB - 2027/1",
+        "itens": [
+          {
+            "data": "09/03",
+            "texto": "Início das aulas",
+            "destaque": false,
+            "negrito": false,
+            "oculto": false
+          },
+          {
+            "data": "01/04 a 10/04",
+            "texto": "1ª Aula ao Vivo",
+            "destaque": false,
+            "negrito": false,
+            "oculto": false
+          },
+          {
+            "data": "11/04 a 19/04",
+            "texto": "2ª Aula ao Vivo",
+            "destaque": false,
+            "negrito": false,
+            "oculto": false
+          },
+          {
+            "data": "22/04 a 30/04",
+            "texto": "3ª Aula ao Vivo",
+            "destaque": false,
+            "negrito": false,
+            "oculto": false
+          },
+          {
+            "data": "05/05",
+            "texto": "Início de Acesso para Avaliação Contínua (AVC)",
+            "destaque": true,
+            "negrito": false,
+            "oculto": false,
+            "botao": {
+              "id": "btnAVC",
+              "param": "avc",
+              "texto": "CLIQUE AQUI PARA REALIZAR A PROVA",
+              "inicio": "05/05",
+              "fim": "12/05",
+              "oculto": false
+            }
+          },
+          {
+            "data": "11/05",
+            "texto": "Entrega final da AVC",
+            "destaque": true,
+            "negrito": false,
+            "oculto": false
+          },
+          {
+            "data": "19/05 à 25/05",
+            "texto": "Semana de realização e entrega da Avaliação Integrada (AVI)",
+            "destaque": true,
+            "negrito": false,
+            "oculto": false,
+            "botao": {
+              "id": "btnAVI",
+              "param": "avi",
+              "texto": "CLIQUE AQUI PARA REALIZAR A PROVA",
+              "inicio": "19/05",
+              "fim": "26/05",
+              "oculto": false
+            }
+          },
+          {
+            "data": "08/06 à 22/06",
+            "texto": "Realização da Avaliação Global (AVG)",
+            "destaque": true,
+            "negrito": false,
+            "oculto": false,
+            "botao": {
+              "id": "btnAVG",
+              "param": "avg",
+              "texto": "CLIQUE AQUI PARA AGENDAR A PROVA",
+              "inicio": "08/06",
+              "fim": "22/06",
+              "oculto": false
+            }
+          },
+          {
+            "data": "10/03 a 16/03",
+            "texto": "Realização da Avaliação Contínua (AVC)",
+            "destaque": true,
+            "negrito": false,
+            "oculto": true,
+            "botao": {
+              "id": "btnAVC",
+              "param": "avc",
+              "texto": "COLOCAR UM DIA A MAIS DA DATA FINAL CLIQUE AQUI PARA REALIZAR A PROVA",
+              "inicio": "10/03",
+              "fim": "17/03",
+              "oculto": false
+            }
+          },
+          {
+            "data": "08/04",
+            "texto": "Solicitação de Recurso (AVG)",
+            "destaque": true,
+            "negrito": false,
+            "oculto": true
+          },
+          {
+            "data": "13/04",
+            "texto": "Divulgação de notas: AVC, AVI e AVG",
+            "destaque": true,
+            "negrito": false,
+            "oculto": true
+          }
+        ],
+        "dicas": null,
+        "rodape": [
+          {
+            "tipo": "legenda",
+            "cor": "laranja",
+            "texto": "● DATAS EM LARANJA INDICAM AVALIAÇÕES E DIVULGAÇÕES DE NOTAS",
+            "oculto": false
+          },
+          {
+            "tipo": "quebra"
+          },
+          {
+            "tipo": "paragrafo",
+            "texto": "<b>PARTICIPE DE TODAS AS AULAS AO VIVO. AS DATAS ESTÃO INDICADAS NO BOTÃO \"AULA AO VIVO\".</b>",
+            "oculto": false
+          }
+        ]
+      }
     },
     {
       "id": "2027-1-web-comum-sd",
