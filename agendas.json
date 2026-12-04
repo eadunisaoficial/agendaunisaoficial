@@ -1,6 +1,6 @@
 {
   "versao": 3,
-  "atualizadoEm": "2026-12-04T18:13:45.511Z",
+  "atualizadoEm": "2026-12-04T18:15:46.731Z",
   "periodoAtual": "2026-4",
   "periodos": [
     "2027-1",
@@ -35,7 +35,7 @@
       "conteudo": {
         "ativo": true,
         "titulo": "Agenda Geral da Disciplina",
-        "subtitulo": "EAD - 2027/1",
+        "subtitulo": "EAD teste - 2026/4",
         "itens": [
           {
             "data": "03/12 05/12",
