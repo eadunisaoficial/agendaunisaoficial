@@ -136,16 +136,18 @@
         app.appendChild(p);
       }
 
-      // Reconhece: 2026_4, 2026/4, 2026-4, 2026.4, 20264, 2027/01 -> retorna "2026_4" ou "2027_1"
-      function extrairPeriodo(texto) {
+      // Para ?periodo= aceita somente o valor exato AAAA/T ou AAAA_T (ex: 2026/4 ou 2026_4)
+      function extrairPeriodoParametro(texto) {
         if (!texto) return null;
-        const comSeparador = texto.match(/(20\d{2})[_\/\-\.]0?([1-4])(?![0-9])/);
-        if (comSeparador) return `${comSeparador[1]}_${comSeparador[2]}`;
+        const match = texto.trim().match(/^(20\d{2})[\/_]([1-4])$/);
+        return match ? `${match[1]}_${match[2]}` : null;
+      }
 
-        const colado = texto.match(/(?:^|[^0-9])(20\d{2})0?([1-4])(?:$|[^0-9])/);
-        if (colado) return `${colado[1]}_${colado[2]}`;
-
-        return null;
+      // Para ?curso= aceita somente o formato exato AAAA/T no nome (ex: 2026/4, 2027/1)
+      function extrairPeriodoDoNome(texto) {
+        if (!texto) return null;
+        const match = texto.match(/(?:^|[^0-9\/\.])(20\d{2})\/([1-4])(?![0-9\/]|\.\d)/);
+        return match ? `${match[1]}_${match[2]}` : null;
       }
 
       try {
@@ -153,10 +155,12 @@
         if (!resp.ok) throw new Error('Falha ao carregar rotas.json');
 
         const dados = await resp.json();
-        const periodoDetectado = extrairPeriodo(periodoParam) || extrairPeriodo(cursoParam);
+        const periodoDetectado =
+          extrairPeriodoParametro(periodoParam) ||
+          extrairPeriodoDoNome(cursoParam);
 
-        // Se a sala informou o período (?periodo= ou ?curso=), trava nele.
-        // Caso contrário, usa os períodos vigentes definidos no rotas.json.
+        // Se encontrou período exato (2026/4, 2027/1), trava nele.
+        // Caso contrário (2026.02, 2026.02.03, sem números, etc.), usa o período mais atual do JSON.
         const trimestre = periodoDetectado || String(dados.periodo_trimestral || '').trim();
         const semestre = periodoDetectado || String(dados.periodo_semestral || '').trim();
 
@@ -186,7 +190,7 @@
                 <span>Pasta Semestral: <strong>${pastaSemestral}</strong></span>
               </div>
               <form class="filtro-periodo" id="form-periodo">
-                <input type="text" id="input-periodo" placeholder="Ex: 2026_4" value="${periodoDetectado || ''}">
+                <input type="text" id="input-periodo" placeholder="Ex: 2026/4" value="${periodoDetectado || ''}">
                 <button type="submit" class="btn">Simular período</button>
               </form>
             </div>
