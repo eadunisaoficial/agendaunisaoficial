@@ -1,6 +1,6 @@
 {
   "versao": 3,
-  "atualizadoEm": "2026-12-07T14:19:56.724Z",
+  "atualizadoEm": "2026-12-11T13:25:13.719Z",
   "periodoAtual": "2026-4",
   "periodos": [
     "2027-1",
@@ -268,7 +268,7 @@
         "itens": [
           {
             "data": "13/10 a 19/10",
-            "texto": "1ª Aula ao Vivo WNEDÃO",
+            "texto": "1ª Aula ao Vivo ",
             "destaque": false,
             "negrito": false,
             "oculto": false
